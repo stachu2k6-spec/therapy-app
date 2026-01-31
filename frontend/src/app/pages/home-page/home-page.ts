@@ -244,7 +244,7 @@ export class HomePage implements OnInit, OnDestroy {
             email: '',
             notes: '',
             activityLevel: '',
-            photoUrl: 'https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg'
+            photoUrl: 'assets/images/default-profile.png'
         };
     }
 

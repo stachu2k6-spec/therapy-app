@@ -1,6 +1,8 @@
 
 package com.example.demo.repository.symptoms;
 
+import com.example.demo.repository.exerciseSymptom.ExerciseSymptomEntity;
+import com.example.demo.repository.patientSymptom.PatientSymptomEntity;
 import com.example.demo.repository.patients.PatientEntity;
 import jakarta.persistence.*;
 
@@ -19,8 +21,20 @@ public class SymptomEntity {
     private UUID id;
     private String name;
     private String notes;
-//    @ManyToMany(mappedBy = "symptoms", fetch = FetchType.LAZY)
-//    private Set<PatientEntity> patients = new HashSet<>();
+
+    @OneToMany(
+            mappedBy = "symptom",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<PatientSymptomEntity> patientSymptoms;
+
+    @OneToMany(
+            mappedBy = "symptom",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<ExerciseSymptomEntity> exerciseSymptoms;
 
     public SymptomEntity() {
     }
@@ -53,5 +67,21 @@ public class SymptomEntity {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    public Set<PatientSymptomEntity> getPatientSymptoms() {
+        return patientSymptoms;
+    }
+
+    public void setPatientSymptoms(Set<PatientSymptomEntity> patientSymptoms) {
+        this.patientSymptoms = patientSymptoms;
+    }
+
+    public Set<ExerciseSymptomEntity> getExerciseSymptoms() {
+        return exerciseSymptoms;
+    }
+
+    public void setExerciseSymptoms(Set<ExerciseSymptomEntity> exerciseSymptoms) {
+        this.exerciseSymptoms = exerciseSymptoms;
     }
 }

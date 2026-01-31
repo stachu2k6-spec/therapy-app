@@ -572,7 +572,7 @@ export class Meeting implements OnInit, OnDestroy {
             email: '',
             notes: '',
             activityLevel: '',
-            photoUrl: 'https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg'
+            photoUrl: 'assets/images/default-profile.png'
         };
     }
 
@@ -608,6 +608,8 @@ export class Meeting implements OnInit, OnDestroy {
     }
 
     viewPatient() {
-        this.router.navigate(['/view', 'patient', this.patient.id]);
+        if (!this.isNewMeetingMode) {
+            this.router.navigate(['/view', 'patient', this.patient.id]);
+        }
     }
 }

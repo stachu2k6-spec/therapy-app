@@ -1,6 +1,7 @@
 package com.example.demo.repository.patients;
 
 import com.example.demo.repository.meetings.MeetingEntity;
+import com.example.demo.repository.patientSymptom.PatientSymptomEntity;
 import com.example.demo.repository.symptoms.SymptomEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -35,15 +36,21 @@ public class PatientEntity {
 
     private String photoUrl;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
-    @Fetch(value = FetchMode.SUBSELECT)
+    @OneToMany(
+            fetch = FetchType.LAZY,
+            mappedBy = "patient",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @Fetch(FetchMode.SUBSELECT)
     private Set<MeetingEntity> meetings;
 
-//    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-//    @JoinTable(name = "PATIENT_BELONG_SYMPTOM",
-//            joinColumns = {@JoinColumn(name = "symptomId")},
-//            inverseJoinColumns = {@JoinColumn(name = "patientId")})
-//    private Set<SymptomEntity> symptoms;
+    @OneToMany(
+            mappedBy = "patient",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<PatientSymptomEntity> patientSymptoms;
 
 
     public PatientEntity() {}
@@ -144,11 +151,11 @@ public class PatientEntity {
         this.photoUrl = photoUrl;
     }
 
-//    public Set<SymptomEntity> getSymptoms() {
-//        return symptoms;
-//    }
-//
-//    public void setSymptoms(Set<SymptomEntity> symptoms) {
-//        this.symptoms = symptoms;
-//    }
+    public Set<PatientSymptomEntity> getPatientSymptoms() {
+        return patientSymptoms;
+    }
+
+    public void setPatientSymptoms(Set<PatientSymptomEntity> patientSymptoms) {
+        this.patientSymptoms = patientSymptoms;
+    }
 }

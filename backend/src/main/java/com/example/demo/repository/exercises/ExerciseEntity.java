@@ -1,5 +1,6 @@
 package com.example.demo.repository.exercises;
 
+import com.example.demo.repository.exerciseSymptom.ExerciseSymptomEntity;
 import com.example.demo.repository.meetings.MeetingEntity;
 import jakarta.persistence.*;
 
@@ -15,6 +16,13 @@ public class ExerciseEntity {
     @Id
     @GeneratedValue
     private UUID id;
+
+    @OneToMany(
+            mappedBy = "exercise",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<ExerciseSymptomEntity> exerciseSymptoms;
 
     @ManyToMany(mappedBy = "exercises")
     private Set<MeetingEntity> meetings = new HashSet<>();
@@ -56,5 +64,13 @@ public class ExerciseEntity {
 
     public void setMeetings(Set<MeetingEntity> meetings) {
         this.meetings = meetings;
+    }
+
+    public Set<ExerciseSymptomEntity> getExerciseSymptoms() {
+        return exerciseSymptoms;
+    }
+
+    public void setExerciseSymptoms(Set<ExerciseSymptomEntity> exerciseSymptoms) {
+        this.exerciseSymptoms = exerciseSymptoms;
     }
 }
