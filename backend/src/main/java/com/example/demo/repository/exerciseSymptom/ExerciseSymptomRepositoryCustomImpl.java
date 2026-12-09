@@ -11,7 +11,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public class ExerciseSymptomRepositoryImpl
+public class ExerciseSymptomRepositoryCustomImpl
         implements ExerciseSymptomRepositoryCustom {
 
     @PersistenceContext

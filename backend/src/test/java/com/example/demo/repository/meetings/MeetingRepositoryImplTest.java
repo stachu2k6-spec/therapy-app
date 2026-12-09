@@ -27,7 +27,7 @@ class MeetingRepositoryImplTest {
     private TypedQuery<MeetingEntity> typedQuery;
 
     @InjectMocks
-    private MeetingRepositoryImpl repository;
+    private MeetingRepositoryCustomImpl repository;
 
     private UUID patientId;
 

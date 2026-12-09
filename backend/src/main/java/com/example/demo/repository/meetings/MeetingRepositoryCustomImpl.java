@@ -6,7 +6,7 @@ import jakarta.persistence.PersistenceContext;
 import java.util.List;
 import java.util.UUID;
 
-public class MeetingRepositoryImpl implements MeetingRepositoryCustom{
+public class MeetingRepositoryCustomImpl implements MeetingRepositoryCustom{
 
     @PersistenceContext
     EntityManager entityManager;

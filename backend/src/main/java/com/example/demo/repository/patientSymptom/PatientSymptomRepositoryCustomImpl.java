@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public class PatientSymptomRepositoryImpl
+public class PatientSymptomRepositoryCustomImpl
         implements PatientSymptomRepositoryCustom {
 
     @PersistenceContext
