@@ -1,9 +1,12 @@
 package com.example.demo.controllers.patients;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -24,19 +27,9 @@ public class PatientDto {
     public PatientDto() {
     }
 
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public PatientDto(String id, String name, String surname, LocalDate birthDate, String gender, String address, String phoneNumber, String email, String notes, String activityLevel, String photoUrl) {
-        // Comprehensive id check
-        if (id == null || id.isBlank()) {
-            this.id = null;
-        } else {
-            UUID parsedId = UUID.fromString(id);
-
-            if (!parsedId.toString().equalsIgnoreCase(id)) {
-                throw new IllegalArgumentException("Invalid UUID format");
-            }
-
-            this.id = parsedId;
-        }
+        this.id = parseId(id);
         this.name = name;
         this.surname = surname;
         this.birthDate = birthDate;
@@ -53,8 +46,37 @@ public class PatientDto {
         return id;
     }
 
+    @JsonSetter("id")
+    @JsonDeserialize(using = IdDeserializer.class)
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    private static UUID parseId(String id) {
+        if (id == null || id.isBlank()) {
+            return null;
+        }
+
+        UUID parsedId = UUID.fromString(id);
+        if (!parsedId.toString().equalsIgnoreCase(id)) {
+            throw new IllegalArgumentException("Invalid UUID format");
+        }
+        return parsedId;
+    }
+
+    public static final class IdDeserializer extends ValueDeserializer<UUID> {
+        @Override
+        public UUID deserialize(JsonParser parser, DeserializationContext context) {
+            if (!parser.hasToken(JsonToken.VALUE_STRING)) {
+                return context.reportInputMismatch(UUID.class, "Patient id must be a UUID string or null");
+            }
+
+            try {
+                return parseId(parser.getString());
+            } catch (IllegalArgumentException exception) {
+                return context.reportInputMismatch(UUID.class, "Invalid UUID format for patient id");
+            }
+        }
     }
 
     public String getName() {
