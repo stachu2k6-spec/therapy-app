@@ -25,7 +25,9 @@ public class PatientDto {
     }
 
     public PatientDto(String id, String name, String surname, LocalDate birthDate, String gender, String address, String phoneNumber, String email, String notes, String activityLevel, String photoUrl) {
-        this.id = UUID.fromString(id);
+        this.id = (id == null || id.isBlank())
+                ? null
+                : UUID.fromString(id);
         this.name = name;
         this.surname = surname;
         this.birthDate = birthDate;
