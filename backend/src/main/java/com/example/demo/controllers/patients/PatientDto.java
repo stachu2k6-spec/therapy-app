@@ -25,9 +25,18 @@ public class PatientDto {
     }
 
     public PatientDto(String id, String name, String surname, LocalDate birthDate, String gender, String address, String phoneNumber, String email, String notes, String activityLevel, String photoUrl) {
-        this.id = (id == null || id.isBlank())
-                ? null
-                : UUID.fromString(id);
+        // Comprehensive id check
+        if (id == null || id.isBlank()) {
+            this.id = null;
+        } else {
+            UUID parsedId = UUID.fromString(id);
+
+            if (!parsedId.toString().equalsIgnoreCase(id)) {
+                throw new IllegalArgumentException("Invalid UUID format");
+            }
+
+            this.id = parsedId;
+        }
         this.name = name;
         this.surname = surname;
         this.birthDate = birthDate;
