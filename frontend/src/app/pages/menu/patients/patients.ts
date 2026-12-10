@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
-import { CommonModule, NgForOf } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { TagModule } from 'primeng/tag';
 import { FormsModule } from '@angular/forms';
 import { DataViewModule } from 'primeng/dataview';

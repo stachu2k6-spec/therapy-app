@@ -103,6 +103,6 @@
 
 
 
-<ng-container *ngIf="showCalendar">
+@if (showCalendar) {
     <full-calendar #calendar [options]="calendarOptions" [events]="events"></full-calendar>
-</ng-container>
+}
