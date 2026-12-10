@@ -6,7 +6,7 @@
 @use './demo/demo.scss';
 
 /* FullCalendar "today" highlight override: make current day light blue */
-/* Targets daygrid and other FullCalendar views; uses !important to override CDN styles */
+/* Targets daygrid and other FullCalendar views; uses !important to override injected styles */
 .fc .fc-daygrid-day.fc-day-today,
 .fc .fc-day-today,
 .fc .fc-timegrid-slot.fc-day-today {
