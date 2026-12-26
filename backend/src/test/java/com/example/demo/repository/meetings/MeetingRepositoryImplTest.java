@@ -89,7 +89,7 @@ class MeetingRepositoryImplTest {
         // then
         assertEquals(expected, result);
         verify(entityManager).createQuery(
-                contains("FUNCTION('MONTH'"),
+                contains("EXTRACT(MONTH FROM meetingEntity.dateTime)"),
                 eq(MeetingEntity.class)
         );
         verify(typedQuery).setParameter("month", month);
