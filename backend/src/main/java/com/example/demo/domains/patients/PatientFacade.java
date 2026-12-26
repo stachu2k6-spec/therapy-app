@@ -1,5 +1,6 @@
 package com.example.demo.domains.patients;
 
+import com.example.demo.StorageProperties;
 import com.example.demo.controllers.meetings.MeetingDto;
 import com.example.demo.controllers.patients.PatientDto;
 import com.example.demo.domains.meetings.MeetingMapper;
@@ -15,7 +16,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,10 +24,13 @@ public class PatientFacade {
 
     private final PatientRepository patientRepository;
     private final PatientMapper patientMapper;
+    private final StorageProperties storage;
 
-    public PatientFacade(PatientRepository patientRepository, PatientMapper patientMapper) {
+    public PatientFacade(PatientRepository patientRepository, PatientMapper patientMapper,
+                         StorageProperties storage) {
         this.patientRepository = patientRepository;
         this.patientMapper = patientMapper;
+        this.storage = storage;
     }
 
     public List<PatientDto> getPatients() {
@@ -56,7 +59,7 @@ public class PatientFacade {
                 .orElseThrow(() -> new RuntimeException("Patient not found"));
 
         String filename = "patient_" + id + "_" + System.currentTimeMillis() + ".jpg";
-        Path uploadPath = Paths.get("uploads/patients");
+        Path uploadPath = storage.patientDirectory();
 
         if (!Files.exists(uploadPath)) {
             Files.createDirectories(uploadPath);
